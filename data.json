@@ -10,43 +10,43 @@
   },
   "games": [
     {
-      "nameTr": "CNS Block: Puzzle & Battle",
-      "nameEn": "CNS Block: Puzzle & Battle",
-      "icon": "/images/block.png",
-      "banner": "/images/block.png",
-      "isSquareBanner": true,
-      "badgesTr": "8x8 Puzzle, Çok Oyunculu & 2v2, Çevrimdışı Mod",
-      "badgesEn": "8x8 Puzzle, Multiplayer & 2v2, Offline Mode",
-      "descTr": "8x8 tahtada blokları yerleştir, satırları patlat ve kombo saldırılarıyla çok oyunculu yarışta rakiplerini geç!",
-      "descEn": "Place blocks on an 8x8 board, clear lines, and beat your rivals in multiplayer battles with combo attacks!",
-      "playUrl": "https://google.com",
-      "privacyUrl": "gizlilik-block.html"
-    },
-    {
-      "nameTr": "CNS Retro Brick",
-      "nameEn": "CNS Retro Brick",
-      "icon": "/images/brick.png",
-      "banner": "/images/brick Görsel.jpg",
-      "isSquareBanner": false,
-      "badgesTr": "9999-in-1 Retro, 1v1 Canlı Düello, LCD Nostalji",
-      "badgesEn": "9999-in-1 Retro, 1v1 Live Duel, LCD Nostalgia",
-      "descTr": "90'ların efsanevi 9999-in-1 el atarisi nostaljisi; yeşil LCD ekranı, 8-bit ses efektleri ve canlı 1v1 tuğla düellosuyla cebinde!",
-      "descEn": "The legendary 90s 9999-in-1 handheld nostalgia with green LCD screen, 8-bit sound effects, and live 1v1 brick duels!",
-      "playUrl": "https://google.com",
-      "privacyUrl": "gizlilik-brick.html"
-    },
-    {
+      "privacyUrl": "gizlilik-yilan.html",
       "nameTr": "CNS Yılan Arena",
+      "banner": "/images/yilan görsel.png",
+      "badgesTr": "Neon Arena, Çevrimiçi Çok Oyunculu, Özel Kaplamalar",
+      "descTr": "Neon arenada yılanını büyüt, parlayan yemleri topla, rakiplerini alt et ve çevrimiçi odalarda liderlik tablosunun zirvesine yerleş!",
+      "isSquareBanner": false,
       "nameEn": "CNS Snake Arena",
       "icon": "/images/yilan.png",
-      "banner": "/images/yilan görsel.png",
-      "isSquareBanner": false,
-      "badgesTr": "Neon Arena, Çevrimiçi Çok Oyunculu, Özel Kaplamalar",
       "badgesEn": "Neon Arena, Online Multiplayer, Custom Skins",
-      "descTr": "Neon arenada yılanını büyüt, parlayan yemleri topla, rakiplerini alt et ve çevrimiçi odalarda liderlik tablosunun zirvesine yerleş!",
       "descEn": "Grow your snake in the neon arena, collect glowing orbs, outsmart rivals, and top the leaderboard in online rooms!",
-      "playUrl": "https://google.com",
-      "privacyUrl": "gizlilik-yilan.html"
+      "playUrl": "https://google.com"
+    },
+    {
+      "privacyUrl": "gizlilik-block.html",
+      "nameTr": "CNS Block: Puzzle & Battle",
+      "banner": "/images/block.png",
+      "badgesTr": "8x8 Puzzle, Çok Oyunculu & 2v2, Çevrimdışı Mod",
+      "descTr": "8x8 tahtada blokları yerleştir, satırları patlat ve kombo saldırılarıyla çok oyunculu yarışta rakiplerini geç!",
+      "isSquareBanner": true,
+      "nameEn": "CNS Block: Puzzle & Battle",
+      "icon": "/images/block.png",
+      "badgesEn": "8x8 Puzzle, Multiplayer & 2v2, Offline Mode",
+      "descEn": "Place blocks on an 8x8 board, clear lines, and beat your rivals in multiplayer battles with combo attacks!",
+      "playUrl": "https://google.com"
+    },
+    {
+      "privacyUrl": "gizlilik-brick.html",
+      "nameTr": "CNS Retro Brick",
+      "banner": "/images/brick Görsel.jpg",
+      "badgesTr": "9999-in-1 Retro, 1v1 Canlı Düello, LCD Nostalji",
+      "descTr": "90'ların efsanevi 9999-in-1 el atarisi nostaljisi; yeşil LCD ekranı, 8-bit ses efektleri ve canlı 1v1 tuğla düellosuyla cebinde!",
+      "isSquareBanner": false,
+      "nameEn": "CNS Retro Brick",
+      "icon": "/images/brick.png",
+      "badgesEn": "9999-in-1 Retro, 1v1 Live Duel, LCD Nostalgia",
+      "descEn": "The legendary 90s 9999-in-1 handheld nostalgia with green LCD screen, 8-bit sound effects, and live 1v1 brick duels!",
+      "playUrl": "https://google.com"
     }
   ],
   "pages": [
