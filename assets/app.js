@@ -35,7 +35,42 @@
       retry: 'Tekrar dene',
       notFoundHeading: 'Sayfa bulunamadı',
       notFoundText: 'Aradığınız sayfa mevcut değil, kaldırılmış veya bağlantı hatalı olabilir.',
-      backHome: 'Ana Sayfa'
+      backHome: 'Ana Sayfa',
+      testMenu: 'Test & Geri Bildirim',
+      testPageTitle: 'Test & Geri Bildirim | CNS Yazılım',
+      testPageDesc: 'CNS Yazılım oyunlarının kapalı test (beta) sürümlerine katılın, hata bildirin ve öneri gönderin.',
+      reportLink: 'Hata Bildir / Öneri Gönder',
+      testHeroKicker: 'Kapalı Test / Beta • Test Ekibi',
+      testHeroTitle: '2 Adımda Test Ekibine Katıl',
+      testHeroDesc: 'CNS Yazılım oyunlarının Kapalı Test / Beta sürümlerini ilk sen dene! Test grubuna katıl, oyunların test sürümünü indir ve geri bildirimini bizimle paylaş.',
+      stepOneBadge: '1. Adım',
+      stepOneTitle: 'Google Test Grubuna Katıl',
+      stepOneButton: '1. Google Test Grubuna Katıl',
+      stepOneHint: "Açılan sayfada 'Gruba katıl' butonuna basın",
+      stepTwoBadge: '2. Adım',
+      stepTwoTitle: 'Gruba katıldıktan sonra',
+      stepTwoDesc: 'Aşağıdaki oyunların test bağlantılarından Google Play Beta sürümlerini cihazına yükle.',
+      betaLink: 'Google Play Test Sürümü',
+      feedbackSectionTitle: 'Geri Bildirim & Hata Bildir',
+      feedbackSectionSubtitle: 'Şu Oyunda Şunu Düzelt',
+      feedbackIntro: 'Oynarken karşılaştığın bir hatayı veya aklına gelen öneriyi bizimle paylaş; birlikte oyunları daha iyi hale getirelim.',
+      formGameLabel: 'Oyun Seçin',
+      formGamePlaceholder: 'Oyun seçiniz',
+      formOptionGeneral: 'Genel / Web Sitesi',
+      formTopicLabel: 'Konu Türü',
+      formTopicBug: 'Hata / Bug Düzeltme',
+      formTopicGameplay: 'Oynanış / Denge Önerisi',
+      formTopicFeature: 'Yeni Özellik İsteği',
+      formTopicOther: 'Diğer',
+      formMessageLabel: 'Mesajınız / Ne Düzeltilmeli?',
+      formMessagePlaceholder: 'Örn: Şu bölümde/modda şöyle bir hata oluyor veya şu özellik eklenirse harika olur...',
+      formContactLabel: 'Adınız veya Gmail Adresiniz',
+      formContactPlaceholder: 'Dönüş yapabilmemiz için (opsiyonel)',
+      formSubmit: 'Geri Bildirimi Gönder',
+      formSubmitting: 'Gönderiliyor...',
+      formValidationError: 'Lütfen zorunlu alanları doldurun.',
+      formSuccess: 'Geri bildiriminiz CNS Yazılım ekibine iletildi! Katkınız için teşekkür ederiz.',
+      formError: 'Geri bildirim gönderilirken bir sorun oluştu. Lütfen tekrar deneyin.'
     },
     en: {
       skipLink: 'Skip to main content',
@@ -66,14 +101,91 @@
       retry: 'Try again',
       notFoundHeading: 'Page not found',
       notFoundText: 'The page you are looking for does not exist, was removed, or has an invalid link.',
-      backHome: 'Home'
+      backHome: 'Home',
+      testMenu: 'Beta & Feedback',
+      testPageTitle: 'Beta & Feedback | CNS Yazılım',
+      testPageDesc: 'Join the closed beta test of CNS Yazılım games, report bugs, and send suggestions.',
+      reportLink: 'Report a Bug / Send Suggestion',
+      testHeroKicker: 'Closed Test / Beta • Test Team',
+      testHeroTitle: 'Join the Test Team in 2 Steps',
+      testHeroDesc: 'Be the first to try the Closed Test / Beta builds of CNS Yazılım games! Join the test group, install the beta builds, and share your feedback with us.',
+      stepOneBadge: 'Step 1',
+      stepOneTitle: 'Join the Google Test Group',
+      stepOneButton: '1. Join the Google Test Group',
+      stepOneHint: "On the page that opens, click 'Join group'.",
+      stepTwoBadge: 'Step 2',
+      stepTwoTitle: 'After joining the group',
+      stepTwoDesc: 'Install the Google Play Beta builds from the test links below.',
+      betaLink: 'Google Play Beta',
+      feedbackSectionTitle: 'Feedback & Bug Report',
+      feedbackSectionSubtitle: 'Tell us what to fix in which game',
+      feedbackIntro: 'Share a bug you ran into or an idea you have while playing; together we make the games better.',
+      formGameLabel: 'Select Game',
+      formGamePlaceholder: 'Select a game',
+      formOptionGeneral: 'General / Website',
+      formTopicLabel: 'Topic Type',
+      formTopicBug: 'Bug / Bug Fix',
+      formTopicGameplay: 'Gameplay / Balance Suggestion',
+      formTopicFeature: 'New Feature Request',
+      formTopicOther: 'Other',
+      formMessageLabel: 'Your Message / What should we fix?',
+      formMessagePlaceholder: 'E.g. In this level/mode this issue happens, or this feature would be great...',
+      formContactLabel: 'Your Name or Gmail Address (optional)',
+      formContactPlaceholder: 'So we can get back to you (optional)',
+      formSubmit: 'Send Feedback',
+      formSubmitting: 'Sending...',
+      formValidationError: 'Please fill in the required fields.',
+      formSuccess: 'Your feedback has been delivered to the CNS Software team! Thank you for your support.',
+      formError: 'Something went wrong while sending your feedback. Please try again.'
     }
   };
+
+  const TEST_GROUP_URL = 'https://groups.google.com/g/cns-yazlm-test';
+  const TEST_FORM_NAME = 'oyun-geri-bildirim';
+  const TEST_GAME_OPTIONS = [
+    'CNS Block: Puzzle & Battle',
+    'CNS Retro Brick',
+    'CNS Yılan Arena'
+  ];
+  const TEST_TOPIC_OPTIONS = [
+    { value: 'Hata / Bug Düzeltme', labelKey: 'formTopicBug' },
+    { value: 'Oynanış / Denge Önerisi', labelKey: 'formTopicGameplay' },
+    { value: 'Yeni Özellik İsteği', labelKey: 'formTopicFeature' },
+    { value: 'Diğer', labelKey: 'formTopicOther' }
+  ];
+  const TEST_APPS = [
+    {
+      name: 'CNS Block: Puzzle & Battle',
+      icon: 'images/block.png',
+      url: 'https://play.google.com/apps/testing/com.cnsyazilim.blockcns'
+    },
+    {
+      name: 'CNS Retro Brick',
+      icon: 'images/brick.png',
+      url: 'https://play.google.com/apps/testing/com.cns.cns_retro_brick'
+    },
+    {
+      name: 'CNS Yılan Arena',
+      icon: 'images/yilan.png',
+      url: 'https://play.google.com/apps/testing/com.cns.yilanarena'
+    }
+  ];
+
+  function createEmptyTestFormDraft() {
+    return {
+      oyun: '',
+      konu: TEST_TOPIC_OPTIONS[0].value,
+      mesaj: '',
+      iletisim: ''
+    };
+  }
 
   const state = {
     lang: readInitialLang(),
     status: 'loading', // 'loading' | 'ready' | 'error'
-    data: null
+    data: null,
+    testFormDraft: createEmptyTestFormDraft(),
+    testFormStatus: null // null | 'validation' | 'success' | 'error'
   };
 
   let headerEl = null;
@@ -306,6 +418,12 @@
     return link;
   }
 
+  function createReportLink() {
+    const link = createEl('a', 'report-link', t().reportLink);
+    link.setAttribute('href', 'test.html#geri-bildirim');
+    return link;
+  }
+
   function getValidPages() {
     if (!state.data || !Array.isArray(state.data.pages)) return [];
     return state.data.pages.filter(
@@ -357,6 +475,8 @@
       const isCurrentPage = !isHome && currentSlug !== null && page.slug === currentSlug;
       list.append(createNavLink(buildPageHref(slug), title, isCurrentPage));
     });
+
+    list.append(createNavLink('test.html', labels.testMenu, pageType === 'test'));
 
     nav.append(list);
 
@@ -410,6 +530,11 @@
     }
 
     body.append(createPlayAction(game, name));
+
+    const reportRow = createEl('p', 'report-row');
+    reportRow.append(createReportLink());
+    body.append(reportRow);
+
     card.append(body);
     return card;
   }
@@ -498,6 +623,10 @@
       contactBox.append(createEl('p', '', labels.emailMissing));
     }
 
+    const contactReportRow = createEl('p', 'report-row');
+    contactReportRow.append(createReportLink());
+    contactBox.append(contactReportRow);
+
     contactContainer.append(contactBox);
     contactSection.append(contactContainer);
     main.append(contactSection);
@@ -552,6 +681,341 @@
     main.append(section);
   }
 
+  function createTestAppIcon(app) {
+    const frame = createEl('div', 'test-app-card__icon');
+    const fallback = createEl('div', 'test-app-card__fallback', getInitialLetter(app.name));
+    fallback.hidden = true;
+    fallback.setAttribute('aria-hidden', 'true');
+
+    const src = toSafeImagePath(app.icon);
+    if (src) {
+      const img = document.createElement('img');
+      img.className = 'test-app-card__img';
+      // Decorative icon next to the visible game title.
+      img.alt = '';
+      img.setAttribute('loading', 'lazy');
+      img.setAttribute('decoding', 'async');
+
+      img.onerror = () => {
+        img.onerror = null;
+        img.hidden = true;
+        fallback.hidden = false;
+      };
+
+      img.src = src;
+      frame.append(img, fallback);
+    } else {
+      fallback.hidden = false;
+      frame.append(fallback);
+    }
+
+    return frame;
+  }
+
+  function createTestAppCard(app) {
+    const labels = t();
+    const card = createEl('article', 'test-app-card');
+    const header = createEl('div', 'test-app-card__header');
+    header.append(
+      createTestAppIcon(app),
+      createEl('h3', 'test-app-card__name', app.name)
+    );
+    card.append(header);
+
+    const url = toSafeHttpUrl(app.url);
+    if (url) {
+      const link = createEl('a', 'test-app-card__link', labels.betaLink);
+      link.setAttribute('href', url);
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+      link.setAttribute('aria-label', `${labels.betaLink} — ${app.name}`);
+      link.setAttribute('lang', state.lang);
+      card.append(link);
+    }
+
+    return card;
+  }
+
+  function appendOption(select, value, label) {
+    const option = createEl('option', '', label);
+    option.value = value;
+    select.append(option);
+  }
+
+  function readTestFormDraft(form) {
+    const readField = (name) => {
+      const control = form.elements.namedItem(name);
+      return control ? toSafeText(control.value) : '';
+    };
+    return {
+      oyun: readField('oyun'),
+      konu: readField('konu'),
+      mesaj: readField('mesaj'),
+      iletisim: readField('iletisim')
+    };
+  }
+
+  function renderTestFormStatus(statusSlot, focusOnSuccess) {
+    statusSlot.replaceChildren();
+    const status = state.testFormStatus;
+    if (status !== 'success' && status !== 'error' && status !== 'validation') return;
+
+    const isSuccess = status === 'success';
+    const message = isSuccess
+      ? t().formSuccess
+      : status === 'validation' ? t().formValidationError : t().formError;
+    const box = createEl(
+      'div',
+      isSuccess ? 'form-status form-status--success' : 'form-status form-status--error',
+      message
+    );
+    box.setAttribute('role', isSuccess ? 'status' : 'alert');
+    if (isSuccess) {
+      box.setAttribute('aria-live', 'polite');
+      box.setAttribute('tabindex', '-1');
+    }
+    statusSlot.append(box);
+
+    if (isSuccess && focusOnSuccess) {
+      try {
+        box.focus({ preventScroll: true });
+      } catch (_err) {
+        box.focus();
+      }
+    }
+  }
+
+  function createTestFeedbackSection() {
+    const labels = t();
+    const section = createEl('section', 'section feedback-section');
+    section.id = 'geri-bildirim';
+    section.setAttribute('aria-labelledby', 'feedback-title');
+
+    const container = createEl('div', 'container');
+    container.append(createSectionHeading('feedback-title', labels.feedbackSectionTitle));
+    container.append(
+      createEl('p', 'feedback-subtitle', labels.feedbackSectionSubtitle),
+      createEl('p', 'feedback-intro', labels.feedbackIntro)
+    );
+
+    const form = createEl('form', 'feedback-form');
+    form.setAttribute('name', TEST_FORM_NAME);
+    form.setAttribute('data-netlify', 'true');
+    form.setAttribute('netlify-honeypot', 'bot-field');
+    form.noValidate = true;
+
+    const formNameInput = createEl('input');
+    formNameInput.type = 'hidden';
+    formNameInput.name = 'form-name';
+    formNameInput.value = TEST_FORM_NAME;
+
+    const botInput = createEl('input');
+    botInput.type = 'hidden';
+    botInput.name = 'bot-field';
+    botInput.value = '';
+    form.append(formNameInput, botInput);
+
+    const formGrid = createEl('div', 'form-grid');
+
+    const gameField = createEl('div', 'form-field');
+    const gameLabel = createEl('label', 'form-label', labels.formGameLabel);
+    gameLabel.setAttribute('for', 'feedback-oyun');
+    const gameSelect = createEl('select', 'form-control');
+    gameSelect.id = 'feedback-oyun';
+    gameSelect.name = 'oyun';
+    gameSelect.required = true;
+    appendOption(gameSelect, '', labels.formGamePlaceholder);
+    TEST_GAME_OPTIONS.forEach((gameName) => appendOption(gameSelect, gameName, gameName));
+    appendOption(gameSelect, 'Genel / Web Sitesi', labels.formOptionGeneral);
+    gameField.append(gameLabel, gameSelect);
+
+    const topicField = createEl('div', 'form-field');
+    const topicLabel = createEl('label', 'form-label', labels.formTopicLabel);
+    topicLabel.setAttribute('for', 'feedback-konu');
+    const topicSelect = createEl('select', 'form-control');
+    topicSelect.id = 'feedback-konu';
+    topicSelect.name = 'konu';
+    TEST_TOPIC_OPTIONS.forEach((topic) => appendOption(topicSelect, topic.value, labels[topic.labelKey]));
+    topicField.append(topicLabel, topicSelect);
+
+    const messageField = createEl('div', 'form-field form-field--full');
+    const messageLabel = createEl('label', 'form-label', labels.formMessageLabel);
+    messageLabel.setAttribute('for', 'feedback-mesaj');
+    const messageInput = createEl('textarea', 'form-control');
+    messageInput.id = 'feedback-mesaj';
+    messageInput.name = 'mesaj';
+    messageInput.required = true;
+    messageInput.rows = 5;
+    messageInput.setAttribute('placeholder', labels.formMessagePlaceholder);
+    messageField.append(messageLabel, messageInput);
+
+    const contactField = createEl('div', 'form-field form-field--full');
+    const contactLabel = createEl('label', 'form-label', labels.formContactLabel);
+    contactLabel.setAttribute('for', 'feedback-iletisim');
+    const contactInput = createEl('input', 'form-control');
+    contactInput.id = 'feedback-iletisim';
+    contactInput.type = 'text';
+    contactInput.name = 'iletisim';
+    contactInput.setAttribute('placeholder', labels.formContactPlaceholder);
+    contactField.append(contactLabel, contactInput);
+
+    formGrid.append(gameField, topicField, messageField, contactField);
+    form.append(formGrid);
+
+    const actions = createEl('div', 'form-actions');
+    const submitButton = createEl('button', 'btn-primary', labels.formSubmit);
+    submitButton.type = 'submit';
+    actions.append(submitButton);
+    form.append(actions);
+
+    const statusSlot = createEl('div', 'form-status-slot');
+    form.append(statusSlot);
+
+    // Restore any in-progress input across language switches / re-renders.
+    const draft = state.testFormDraft || createEmptyTestFormDraft();
+    if (gameSelect) gameSelect.value = toSafeText(draft.oyun);
+    if (topicSelect) {
+      const validTopic = TEST_TOPIC_OPTIONS.some((topic) => topic.value === draft.konu);
+      topicSelect.value = validTopic ? draft.konu : TEST_TOPIC_OPTIONS[0].value;
+    }
+    if (messageInput) messageInput.value = toSafeText(draft.mesaj);
+    if (contactInput) contactInput.value = toSafeText(draft.iletisim);
+
+    renderTestFormStatus(statusSlot, false);
+
+    function handleDraftChange() {
+      state.testFormDraft = readTestFormDraft(form);
+      if (state.testFormStatus) {
+        state.testFormStatus = null;
+        renderTestFormStatus(statusSlot, false);
+      }
+    }
+
+    form.addEventListener('input', handleDraftChange);
+    form.addEventListener('change', handleDraftChange);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const botField = form.elements.namedItem('bot-field');
+      if (botField && toSafeText(botField.value).trim() !== '') return;
+
+      state.testFormDraft = readTestFormDraft(form);
+      const draftValues = state.testFormDraft;
+      const oyun = draftValues.oyun.trim();
+      const konu = draftValues.konu;
+      const mesaj = draftValues.mesaj.trim();
+      const iletisim = draftValues.iletisim.trim();
+
+      if (!oyun || !mesaj) {
+        state.testFormStatus = 'validation';
+        renderTestFormStatus(statusSlot, false);
+        return;
+      }
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = t().formSubmitting;
+      }
+
+      let isSuccess = false;
+      const mock = window.__CNS_FORM_MOCK__;
+      if (mock === 'success' || mock === 'error') {
+        isSuccess = mock === 'success';
+      } else {
+        try {
+          const response = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+              'form-name': TEST_FORM_NAME,
+              oyun,
+              konu,
+              mesaj,
+              iletisim,
+              'bot-field': ''
+            }).toString()
+          });
+          isSuccess = response.ok;
+        } catch (_err) {
+          isSuccess = false;
+        }
+      }
+
+      if (isSuccess) {
+        form.reset();
+        state.testFormDraft = createEmptyTestFormDraft();
+        state.testFormStatus = 'success';
+      } else {
+        state.testFormStatus = 'error';
+      }
+
+      if (submitButton && submitButton.isConnected) {
+        submitButton.disabled = false;
+        submitButton.textContent = t().formSubmit;
+      }
+      renderTestFormStatus(statusSlot, isSuccess);
+    });
+
+    container.append(form);
+    section.append(container);
+    return section;
+  }
+
+  function renderTestPage(main) {
+    const labels = t();
+
+    const hero = createEl('section', 'test-hero');
+    hero.setAttribute('aria-labelledby', 'test-hero-title');
+    const heroInner = createEl('div', 'container test-hero__inner');
+    const heroTitle = createEl('h1', 'test-hero__title', labels.testHeroTitle);
+    heroTitle.id = 'test-hero-title';
+    heroInner.append(
+      createEl('p', 'test-hero__kicker', labels.testHeroKicker),
+      heroTitle,
+      createEl('p', 'test-hero__desc', labels.testHeroDesc)
+    );
+    hero.append(heroInner);
+    main.append(hero);
+
+    const stepsSection = createEl('section', 'section test-steps');
+    const stepsContainer = createEl('div', 'container');
+    const stepsGrid = createEl('div', 'steps-grid');
+
+    const stepOne = createEl('article', 'step-card');
+    stepOne.append(
+      createEl('span', 'step-badge', labels.stepOneBadge),
+      createEl('h2', 'step-card__title', labels.stepOneTitle)
+    );
+    const groupUrl = toSafeHttpUrl(TEST_GROUP_URL);
+    if (groupUrl) {
+      const groupLink = createEl('a', 'btn-step', labels.stepOneButton);
+      groupLink.setAttribute('href', groupUrl);
+      groupLink.setAttribute('target', '_blank');
+      groupLink.setAttribute('rel', 'noopener noreferrer');
+      groupLink.setAttribute('lang', state.lang);
+      stepOne.append(groupLink);
+    }
+    stepOne.append(createEl('p', 'step-hint', labels.stepOneHint));
+
+    const stepTwo = createEl('article', 'step-card');
+    stepTwo.append(
+      createEl('span', 'step-badge', labels.stepTwoBadge),
+      createEl('h2', 'step-card__title', labels.stepTwoTitle),
+      createEl('p', 'step-card__desc', labels.stepTwoDesc)
+    );
+    const appGrid = createEl('div', 'test-app-grid');
+    TEST_APPS.forEach((app) => appGrid.append(createTestAppCard(app)));
+    stepTwo.append(appGrid);
+
+    stepsGrid.append(stepOne, stepTwo);
+    stepsContainer.append(stepsGrid);
+    stepsSection.append(stepsContainer);
+    main.append(stepsSection);
+
+    main.append(createTestFeedbackSection());
+  }
+
   function renderStatusBox(main) {
     const labels = t();
     const section = createEl('section', 'section');
@@ -589,7 +1053,9 @@
       return;
     }
 
-    if (pageType === 'page') {
+    if (pageType === 'test') {
+      renderTestPage(mainEl);
+    } else if (pageType === 'page') {
       renderCustomPage(mainEl);
     } else {
       renderHome(mainEl);
@@ -617,7 +1083,8 @@
       { href: 'index.html', text: labels.home },
       { href: prefix + '#oyunlar', text: labels.gamesMenu },
       { href: prefix + '#gizlilik', text: labels.privacyMenu },
-      { href: prefix + '#iletisim', text: labels.contactMenu }
+      { href: prefix + '#iletisim', text: labels.contactMenu },
+      { href: 'test.html', text: labels.testMenu }
     ].forEach((item) => {
       const li = createEl('li');
       const link = createEl('a', '', item.text);
@@ -642,6 +1109,13 @@
   function updateDocumentMeta() {
     const labels = t();
     document.documentElement.lang = state.lang;
+
+    if (pageType === 'test') {
+      document.title = labels.testPageTitle;
+      const testMetaDesc = document.querySelector('meta[name="description"]');
+      if (testMetaDesc) testMetaDesc.setAttribute('content', labels.testPageDesc);
+      return;
+    }
 
     if (state.status !== 'ready' || !state.data) {
       document.title = BRAND_NAME;
@@ -752,6 +1226,25 @@
     renderAll();
   }
 
+  // Deep links such as test.html#geri-bildirim point at JS-rendered sections,
+  // so scroll to the target after the test page has been rendered.
+  function scrollToTestHash() {
+    const id = (window.location.hash || '').replace(/^#/, '');
+    if (!id) return;
+    let target = null;
+    try {
+      target = document.getElementById(decodeURIComponent(id));
+    } catch (_err) {
+      target = document.getElementById(id);
+    }
+    if (!target) return;
+    try {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (_err) {
+      target.scrollIntoView();
+    }
+  }
+
   function init() {
     headerEl = document.getElementById('site-header');
     mainEl = document.getElementById('main');
@@ -759,12 +1252,23 @@
 
     if (!headerEl || !mainEl || !footerEl) return;
 
-    pageType = document.body.getAttribute('data-page') === 'page' ? 'page' : 'home';
+    const bodyPage = document.body.getAttribute('data-page');
+    pageType = bodyPage === 'test' ? 'test' : bodyPage === 'page' ? 'page' : 'home';
     mainEl.setAttribute('tabindex', '-1');
 
     skipLinkEl = createEl('a', 'skip-link', t().skipLink);
     skipLinkEl.setAttribute('href', '#main');
     document.body.insertBefore(skipLinkEl, document.body.firstChild);
+
+    if (pageType === 'test') {
+      // The test page is independent of data.json.
+      state.status = 'ready';
+      state.data = { settings: {}, games: [], pages: [] };
+      renderAll();
+      scrollToTestHash();
+      window.addEventListener('hashchange', scrollToTestHash);
+      return;
+    }
 
     renderAll();
     loadData();
