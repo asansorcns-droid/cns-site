@@ -48,7 +48,22 @@
   <script>
     window.adsbygoogle = window.adsbygoogle || [];
     var adBreak = adConfig = function(o) { adsbygoogle.push(o); };
-    adConfig({ preloadAdBreaks: 'on', sound: 'on' });
+    // AdSense scripti tamamen yüklendikten sonra ya da sayfa yüklendiğinde adConfig'i çağır.
+    (function () {
+      var done = false;
+      function initAds() {
+        if (done) return;
+        done = true;
+        try { adConfig({ preloadAdBreaks: 'on', sound: 'on' }); } catch (e) { console.warn(e); }
+      }
+      var adsScript = document.querySelector('script[src*="adsbygoogle.js"]');
+      if (adsScript) {
+        adsScript.addEventListener('load', initAds);
+        adsScript.addEventListener('error', initAds);
+      }
+      if (document.readyState === 'complete') initAds();
+      else window.addEventListener('load', initAds);
+    })();
   </script>
   <script src="/ads-manager.js"></script>
 </head>

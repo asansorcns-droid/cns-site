@@ -14,6 +14,7 @@
 
   var LOG_PREFIX = '[CNS Ads]';
   var AD_TIMEOUT_MS = 60000;
+  var RETRY_DELAY_MS = 1500;
   var busy = false;
 
   function log() {
@@ -59,6 +60,22 @@
       return true;
     } catch (err) {
       warn('adBreak çağrısı başarısız:', err);
+      return false;
+    }
+  }
+
+  // Reklam hazır değilse adConfig ile ön yüklemeyi tazele.
+  function preloadAdBreaks() {
+    var fn = typeof global.adConfig === 'function'
+      ? global.adConfig
+      : (typeof global.adBreak === 'function' ? global.adBreak : null);
+    if (!fn) return false;
+    try {
+      fn({ preloadAdBreaks: 'on' });
+      log('adConfig({ preloadAdBreaks: on }) tetiklendi');
+      return true;
+    } catch (err) {
+      warn('adConfig preload başarısız:', err);
       return false;
     }
   }
@@ -116,11 +133,14 @@
    * beforeAd: medya duraklatılır + 'cns:ad-start' olayı yayınlanır.
    * afterAd / adBreakDone: medya sürdürülür + 'cns:ad-end' olayı yayınlanır.
    * onComplete(result): reklam kapanınca ya da reklam yoksa hemen çağrılır.
+   * breakStatus 'notReady' dönerse 1 kez preload tazelenir ve kısa bir
+   * gecikmeyle yeniden denenir.
    */
   function showInterstitialAd(name, onComplete) {
     var placement = String(name || 'interstitial');
     var finished = false;
     var started = false;
+    var retried = false;
     var timer = null;
 
     function finish(result) {
@@ -137,6 +157,65 @@
       safeCall(onComplete, result);
     }
 
+    function retryOnce(reason) {
+      if (retried) return false;
+      retried = true;
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      log('geçiş reklamı hazır değil (' + reason + '), preload tazeleniyor:', placement);
+      preloadAdBreaks();
+      timer = setTimeout(function () {
+        timer = null;
+        log('geçiş reklamı yeniden deneniyor:', placement);
+        attempt();
+      }, RETRY_DELAY_MS);
+      return true;
+    }
+
+    function attempt() {
+      started = false;
+      timer = setTimeout(function () {
+        log('geçiş reklamı zaman aşımı, oyun devam ediyor:', placement);
+        finish('timeout');
+      }, AD_TIMEOUT_MS);
+
+      log('geçiş reklamı isteniyor:', placement);
+      var pushed = pushAdBreak({
+        type: 'next',
+        name: placement,
+        beforeAd: function () {
+          started = true;
+          pauseMedia();
+          dispatch('cns:ad-start', { name: placement, kind: 'interstitial' });
+          log('geçiş reklamı açıldı:', placement);
+        },
+        afterAd: function () {
+          resumeMedia();
+        },
+        adBreakDone: function (placementInfo) {
+          var status = placementInfo && placementInfo.breakStatus ? placementInfo.breakStatus : 'done';
+          log('adBreakDone (geçiş):', placement, status);
+          if (status === 'notReady') {
+            if (retryOnce('notReady')) return;
+            finish('unavailable');
+          } else if (status === 'error' || status === 'timeout') {
+            finish('unavailable');
+          } else if (status === 'dismissed') {
+            finish('dismissed');
+          } else {
+            finish(started || status === 'viewed' ? 'viewed' : 'unavailable');
+          }
+        }
+      });
+
+      if (!pushed) {
+        if (retryOnce('adBreak yok')) return;
+        finish('unavailable');
+      }
+    }
+
     if (busy) {
       log('geçiş reklamı atlandı (başka reklam açık):', placement);
       finish('busy');
@@ -149,38 +228,7 @@
     }
 
     busy = true;
-    timer = setTimeout(function () {
-      log('geçiş reklamı zaman aşımı, oyun devam ediyor:', placement);
-      finish('timeout');
-    }, AD_TIMEOUT_MS);
-
-    log('geçiş reklamı isteniyor:', placement);
-    var pushed = pushAdBreak({
-      type: 'next',
-      name: placement,
-      beforeAd: function () {
-        started = true;
-        pauseMedia();
-        dispatch('cns:ad-start', { name: placement, kind: 'interstitial' });
-        log('geçiş reklamı açıldı:', placement);
-      },
-      afterAd: function () {
-        resumeMedia();
-      },
-      adBreakDone: function (placementInfo) {
-        var status = placementInfo && placementInfo.breakStatus ? placementInfo.breakStatus : 'done';
-        log('adBreakDone (geçiş):', placement, status);
-        if (status === 'notReady' || status === 'error' || status === 'timeout') {
-          finish('unavailable');
-        } else if (status === 'dismissed') {
-          finish('dismissed');
-        } else {
-          finish(started || status === 'viewed' ? 'viewed' : 'unavailable');
-        }
-      }
-    });
-
-    if (!pushed) finish('unavailable');
+    attempt();
   }
 
   /**
@@ -188,12 +236,15 @@
    * Sadece adViewed tetiklenirse onRewardEarned() çalışır.
    * Erken kapatılırsa (adDismissed) ödül verilmez.
    * onClosed(result): reklam kapanınca ya da reklam yoksa hemen çağrılır.
+   * breakStatus 'notReady' dönerse 1 kez preload tazelenir ve kısa bir
+   * gecikmeyle yeniden denenir.
    */
   function showRewardedAd(name, onRewardEarned, onClosed) {
     var placement = String(name || 'rewarded');
     var finished = false;
     var earned = false;
     var started = false;
+    var retried = false;
     var timer = null;
 
     function finish(result) {
@@ -215,6 +266,80 @@
       safeCall(onClosed, finalResult);
     }
 
+    function retryOnce(reason) {
+      if (retried) return false;
+      retried = true;
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      log('ödüllü reklam hazır değil (' + reason + '), preload tazeleniyor:', placement);
+      preloadAdBreaks();
+      timer = setTimeout(function () {
+        timer = null;
+        log('ödüllü reklam yeniden deneniyor:', placement);
+        attempt();
+      }, RETRY_DELAY_MS);
+      return true;
+    }
+
+    function attempt() {
+      started = false;
+      timer = setTimeout(function () {
+        log('ödüllü reklam zaman aşımı:', placement);
+        finish(earned ? 'rewarded' : 'timeout');
+      }, AD_TIMEOUT_MS);
+
+      log('ödüllü reklam isteniyor:', placement);
+      var pushed = pushAdBreak({
+        type: 'reward',
+        name: placement,
+        beforeAd: function () {
+          started = true;
+          pauseMedia();
+          dispatch('cns:ad-start', { name: placement, kind: 'rewarded' });
+        },
+        beforeReward: function (showAdFn) {
+          log('ödüllü reklam gösteriliyor:', placement);
+          try {
+            if (typeof showAdFn === 'function') showAdFn();
+          } catch (err) {
+            warn('ödüllü reklam açılamadı:', err);
+          }
+        },
+        adViewed: function () {
+          earned = true;
+          log('adViewed:', placement);
+        },
+        adDismissed: function () {
+          log('adDismissed (erken kapatıldı):', placement);
+          finish(earned ? 'rewarded' : 'dismissed');
+        },
+        afterAd: function () {
+          resumeMedia();
+        },
+        adBreakDone: function (placementInfo) {
+          var status = placementInfo && placementInfo.breakStatus ? placementInfo.breakStatus : 'done';
+          log('adBreakDone (ödüllü):', placement, status);
+          if (earned) {
+            finish('rewarded');
+          } else if (status === 'notReady') {
+            if (retryOnce('notReady')) return;
+            finish('unavailable');
+          } else if (status === 'error' || status === 'timeout') {
+            finish('unavailable');
+          } else {
+            finish(started || status === 'viewed' ? 'dismissed' : 'unavailable');
+          }
+        }
+      });
+
+      if (!pushed) {
+        if (retryOnce('adBreak yok')) return;
+        finish('unavailable');
+      }
+    }
+
     if (busy) {
       log('ödüllü reklam atlandı (başka reklam açık):', placement);
       finish('busy');
@@ -227,53 +352,7 @@
     }
 
     busy = true;
-    timer = setTimeout(function () {
-      log('ödüllü reklam zaman aşımı:', placement);
-      finish(earned ? 'rewarded' : 'timeout');
-    }, AD_TIMEOUT_MS);
-
-    log('ödüllü reklam isteniyor:', placement);
-    var pushed = pushAdBreak({
-      type: 'reward',
-      name: placement,
-      beforeAd: function () {
-        started = true;
-        pauseMedia();
-        dispatch('cns:ad-start', { name: placement, kind: 'rewarded' });
-      },
-      beforeReward: function (showAdFn) {
-        log('ödüllü reklam gösteriliyor:', placement);
-        try {
-          if (typeof showAdFn === 'function') showAdFn();
-        } catch (err) {
-          warn('ödüllü reklam açılamadı:', err);
-        }
-      },
-      adViewed: function () {
-        earned = true;
-        log('adViewed:', placement);
-      },
-      adDismissed: function () {
-        log('adDismissed (erken kapatıldı):', placement);
-        finish(earned ? 'rewarded' : 'dismissed');
-      },
-      afterAd: function () {
-        resumeMedia();
-      },
-      adBreakDone: function (placementInfo) {
-        var status = placementInfo && placementInfo.breakStatus ? placementInfo.breakStatus : 'done';
-        log('adBreakDone (ödüllü):', placement, status);
-        if (earned) {
-          finish('rewarded');
-        } else if (status === 'notReady' || status === 'error' || status === 'timeout') {
-          finish('unavailable');
-        } else {
-          finish(started || status === 'viewed' ? 'dismissed' : 'unavailable');
-        }
-      }
-    });
-
-    if (!pushed) finish('unavailable');
+    attempt();
   }
 
   // Dart/Flutter köprüsü için Promise döndüren sarmalayıcılar.
@@ -304,7 +383,7 @@
   }
 
   global.cnsAds = {
-    version: '1.0.0',
+    version: '1.1.0',
     testMode: true, // NOT: Google H5 onayı gelince test modu kapatılacak.
     isAvailable: isAvailable,
     showInterstitialAd: showInterstitialAd,
