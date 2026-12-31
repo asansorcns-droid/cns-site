@@ -70,7 +70,33 @@
       formSubmitting: 'Gönderiliyor...',
       formValidationError: 'Lütfen zorunlu alanları doldurun.',
       formSuccess: 'Geri bildiriminiz CNS Yazılım ekibine iletildi! Katkınız için teşekkür ederiz.',
-      formError: 'Geri bildirim gönderilirken bir sorun oluştu. Lütfen tekrar deneyin.'
+      formError: 'Geri bildirim gönderilirken bir sorun oluştu. Lütfen tekrar deneyin.',
+      deletionMenu: 'Veri Silme',
+      deletionPageTitle: 'Hesap ve Veri Silme Talebi | CNS Yazılım',
+      deletionPageDesc: 'CNS Yazılım oyunlarında tutulan çevrimiçi skor, oda ve cihaz verilerinin silinmesi için talep gönderin.',
+      deletionHeroKicker: 'Google Play Veri Güvenliği • Veri Silme',
+      deletionHeroTitle: 'Hesap ve Veri Silme Talebi',
+      deletionHeroSubtitle: 'Account & Data Deletion Request',
+      deletionHeroDesc: 'CNS Yazılım oyunlarında (CNS Block: Puzzle & Battle, CNS Retro Brick, CNS Yılan Arena) tutulan verilerinizi talebiniz üzerine kalıcı olarak siliyoruz.',
+      deletionInfoTitle: 'Hangi Veriler Silinir?',
+      deletionExplainP1: 'Oyunlarımızda çevrimiçi skorlar (liderlik tablosu kayıtları), oyun odası kayıtları ve size özel üretilen cihaz/oyuncu kimliği tutulabilir. Bu veriler çok oyunculu deneyimi çalıştırmak için kullanılır.',
+      deletionExplainP2: 'Silme talebiniz ulaştığında, belirttiğiniz oyuna ait çevrimiçi skor, oda ve cihaz kayıtları geri alınamayacak şekilde kalıcı olarak silinir. Talep genellikle 7 iş günü içinde tamamlanır ve sonuç e-posta adresinize bildirilir.',
+      deletionExplainP3: 'Aşağıdaki formu doldurarak ya da doğrudan e-posta göndererek talep oluşturabilirsiniz.',
+      deletionFormTitle: 'Veri Silme Talep Formu',
+      deletionGameLabel: 'Oyun Seçimi',
+      deletionGamePlaceholder: 'Oyun seçiniz',
+      deletionGameAll: 'Tüm Oyunlar / Genel',
+      deletionUserLabel: 'Kullanıcı Adı / Cihaz Bilgisi',
+      deletionUserPlaceholder: 'Oyundaki kullanıcı adınız veya cihaz bilginiz',
+      deletionEmailLabel: 'Gmail Adresi',
+      deletionEmailPlaceholder: 'ornek@gmail.com',
+      deletionConfirmLabel: 'Bu oyundaki çevrimiçi skor, oda ve cihaz verilerimin kalıcı olarak silinmesini talep ediyorum.',
+      deletionSubmit: 'Silme Talebini Gönder',
+      deletionSubmitting: 'Gönderiliyor...',
+      deletionValidationError: 'Lütfen zorunlu alanları doldurun ve onay kutusunu işaretleyin.',
+      deletionSuccess: 'Silme talebiniz CNS Yazılım ekibine iletildi! Verileriniz en kısa sürede kalıcı olarak silinecek ve e-posta adresinize bilgi verilecektir.',
+      deletionError: 'Talep gönderilirken bir sorun oluştu. Lütfen tekrar deneyin veya asansorcns@gmail.com adresine e-posta gönderin.',
+      deletionDirectEmailText: 'Doğrudan e-posta ile talep göndermek isterseniz:'
     },
     en: {
       skipLink: 'Skip to main content',
@@ -136,12 +162,45 @@
       formSubmitting: 'Sending...',
       formValidationError: 'Please fill in the required fields.',
       formSuccess: 'Your feedback has been delivered to the CNS Software team! Thank you for your support.',
-      formError: 'Something went wrong while sending your feedback. Please try again.'
+      formError: 'Something went wrong while sending your feedback. Please try again.',
+      deletionMenu: 'Data Deletion',
+      deletionPageTitle: 'Account & Data Deletion Request | CNS Yazılım',
+      deletionPageDesc: 'Request deletion of online score, room, and device data stored in CNS Yazılım games.',
+      deletionHeroKicker: 'Google Play Data Safety • Data Deletion',
+      deletionHeroTitle: 'Account & Data Deletion Request',
+      deletionHeroSubtitle: 'Hesap ve Veri Silme Talebi',
+      deletionHeroDesc: 'We permanently delete the data stored in CNS Yazılım games (CNS Block: Puzzle & Battle, CNS Retro Brick, CNS Yılan Arena) upon your request.',
+      deletionInfoTitle: 'Which Data Is Deleted?',
+      deletionExplainP1: 'Our games may store online scores (leaderboard records), game room records, and a randomly generated device/player identifier. This data is used only to run the multiplayer experience.',
+      deletionExplainP2: 'When your deletion request arrives, the online score, room, and device records for the game you selected are permanently deleted and cannot be recovered. Requests are usually completed within 7 business days and the result is sent to your email address.',
+      deletionExplainP3: 'You can create a request by filling in the form below or by sending an email directly.',
+      deletionFormTitle: 'Data Deletion Request Form',
+      deletionGameLabel: 'Game Selection',
+      deletionGamePlaceholder: 'Select a game',
+      deletionGameAll: 'All Games / General',
+      deletionUserLabel: 'Username / Device Information',
+      deletionUserPlaceholder: 'Your in-game username or device information',
+      deletionEmailLabel: 'Gmail Address',
+      deletionEmailPlaceholder: 'example@gmail.com',
+      deletionConfirmLabel: 'I request the permanent deletion of my online score, room, and device data for this game.',
+      deletionSubmit: 'Send Deletion Request',
+      deletionSubmitting: 'Sending...',
+      deletionValidationError: 'Please fill in the required fields and tick the confirmation checkbox.',
+      deletionSuccess: 'Your deletion request has been delivered to the CNS Software team! Your data will be permanently deleted as soon as possible and we will inform you by email.',
+      deletionError: 'Something went wrong while sending your request. Please try again or send an email to asansorcns@gmail.com.',
+      deletionDirectEmailText: 'If you prefer to send your request by email directly:'
     }
   };
 
   const TEST_GROUP_URL = 'https://groups.google.com/g/cns-yazlm-test';
   const TEST_FORM_NAME = 'oyun-geri-bildirim';
+  const DELETION_FORM_NAME = 'veri-silme-talebi';
+  const CONTACT_EMAIL = 'asansorcns@gmail.com';
+  const DELETION_GAME_OPTIONS = [
+    'CNS Block: Puzzle & Battle',
+    'CNS Retro Brick',
+    'CNS Yılan Arena'
+  ];
   const TEST_GAME_OPTIONS = [
     'CNS Block: Puzzle & Battle',
     'CNS Retro Brick',
@@ -171,6 +230,15 @@
     }
   ];
 
+  function createEmptyDeletionFormDraft() {
+    return {
+      oyun: '',
+      kullanici: '',
+      email: '',
+      onay: false
+    };
+  }
+
   function createEmptyTestFormDraft() {
     return {
       oyun: '',
@@ -185,7 +253,9 @@
     status: 'loading', // 'loading' | 'ready' | 'error'
     data: null,
     testFormDraft: createEmptyTestFormDraft(),
-    testFormStatus: null // null | 'validation' | 'success' | 'error'
+    testFormStatus: null, // null | 'validation' | 'success' | 'error'
+    deletionFormDraft: createEmptyDeletionFormDraft(),
+    deletionFormStatus: null // null | 'validation' | 'success' | 'error'
   };
 
   let headerEl = null;
@@ -1016,6 +1086,270 @@
     main.append(createTestFeedbackSection());
   }
 
+  function readDeletionFormDraft(form) {
+    const readField = (name) => {
+      const control = form.elements.namedItem(name);
+      return control ? toSafeText(control.value) : '';
+    };
+    const checkbox = form.elements.namedItem('onay');
+    return {
+      oyun: readField('oyun'),
+      kullanici: readField('kullanici'),
+      email: readField('email'),
+      onay: checkbox ? checkbox.checked === true : false
+    };
+  }
+
+  function renderDeletionFormStatus(statusSlot, focusOnSuccess) {
+    statusSlot.replaceChildren();
+    const status = state.deletionFormStatus;
+    if (status !== 'success' && status !== 'error' && status !== 'validation') return;
+
+    const labels = t();
+    const isSuccess = status === 'success';
+    const message = isSuccess
+      ? labels.deletionSuccess
+      : status === 'validation' ? labels.deletionValidationError : labels.deletionError;
+    const box = createEl(
+      'div',
+      isSuccess ? 'form-status form-status--success' : 'form-status form-status--error',
+      message
+    );
+    box.setAttribute('role', isSuccess ? 'status' : 'alert');
+    if (isSuccess) {
+      box.setAttribute('aria-live', 'polite');
+      box.setAttribute('tabindex', '-1');
+    }
+    statusSlot.append(box);
+
+    if (isSuccess && focusOnSuccess) {
+      try {
+        box.focus({ preventScroll: true });
+      } catch (_err) {
+        box.focus();
+      }
+    }
+  }
+
+  function createDeletionRequestSection() {
+    const labels = t();
+    const section = createEl('section', 'section feedback-section');
+    section.id = 'veri-silme-formu';
+    section.setAttribute('aria-labelledby', 'deletion-form-title');
+
+    const container = createEl('div', 'container');
+    container.append(createSectionHeading('deletion-form-title', labels.deletionFormTitle));
+
+    const form = createEl('form', 'feedback-form');
+    form.setAttribute('name', DELETION_FORM_NAME);
+    form.setAttribute('data-netlify', 'true');
+    form.setAttribute('netlify-honeypot', 'bot-field');
+    form.noValidate = true;
+
+    const formNameInput = createEl('input');
+    formNameInput.type = 'hidden';
+    formNameInput.name = 'form-name';
+    formNameInput.value = DELETION_FORM_NAME;
+
+    const botInput = createEl('input');
+    botInput.type = 'hidden';
+    botInput.name = 'bot-field';
+    botInput.value = '';
+    form.append(formNameInput, botInput);
+
+    const formGrid = createEl('div', 'form-grid');
+
+    const gameField = createEl('div', 'form-field');
+    const gameLabel = createEl('label', 'form-label', labels.deletionGameLabel);
+    gameLabel.setAttribute('for', 'deletion-oyun');
+    const gameSelect = createEl('select', 'form-control');
+    gameSelect.id = 'deletion-oyun';
+    gameSelect.name = 'oyun';
+    gameSelect.required = true;
+    appendOption(gameSelect, '', labels.deletionGamePlaceholder);
+    DELETION_GAME_OPTIONS.forEach((gameName) => appendOption(gameSelect, gameName, gameName));
+    appendOption(gameSelect, 'Tüm Oyunlar / Genel', labels.deletionGameAll);
+    gameField.append(gameLabel, gameSelect);
+
+    const userField = createEl('div', 'form-field');
+    const userLabel = createEl('label', 'form-label', labels.deletionUserLabel);
+    userLabel.setAttribute('for', 'deletion-kullanici');
+    const userInput = createEl('input', 'form-control');
+    userInput.id = 'deletion-kullanici';
+    userInput.type = 'text';
+    userInput.name = 'kullanici';
+    userInput.required = true;
+    userInput.setAttribute('placeholder', labels.deletionUserPlaceholder);
+    userField.append(userLabel, userInput);
+
+    const emailField = createEl('div', 'form-field form-field--full');
+    const emailLabel = createEl('label', 'form-label', labels.deletionEmailLabel);
+    emailLabel.setAttribute('for', 'deletion-email');
+    const emailInput = createEl('input', 'form-control');
+    emailInput.id = 'deletion-email';
+    emailInput.type = 'email';
+    emailInput.name = 'email';
+    emailInput.required = true;
+    emailInput.setAttribute('placeholder', labels.deletionEmailPlaceholder);
+    emailField.append(emailLabel, emailInput);
+
+    const confirmField = createEl('div', 'form-field form-field--full checkbox-field');
+    const confirmInput = createEl('input', 'checkbox-control');
+    confirmInput.id = 'deletion-onay';
+    confirmInput.type = 'checkbox';
+    confirmInput.name = 'onay';
+    confirmInput.required = true;
+    const confirmLabel = createEl('label', 'checkbox-label', labels.deletionConfirmLabel);
+    confirmLabel.setAttribute('for', 'deletion-onay');
+    confirmField.append(confirmInput, confirmLabel);
+
+    formGrid.append(gameField, userField, emailField, confirmField);
+    form.append(formGrid);
+
+    const actions = createEl('div', 'form-actions');
+    const submitButton = createEl('button', 'btn-primary', labels.deletionSubmit);
+    submitButton.type = 'submit';
+    actions.append(submitButton);
+    form.append(actions);
+
+    const statusSlot = createEl('div', 'form-status-slot');
+    form.append(statusSlot);
+
+    // Restore any in-progress input across language switches / re-renders.
+    const draft = state.deletionFormDraft || createEmptyDeletionFormDraft();
+    if (draft.oyun && (DELETION_GAME_OPTIONS.includes(draft.oyun) || draft.oyun === 'Tüm Oyunlar / Genel')) {
+      gameSelect.value = draft.oyun;
+    }
+    userInput.value = toSafeText(draft.kullanici);
+    emailInput.value = toSafeText(draft.email);
+    confirmInput.checked = draft.onay === true;
+
+    renderDeletionFormStatus(statusSlot, false);
+
+    function handleDraftChange() {
+      state.deletionFormDraft = readDeletionFormDraft(form);
+      if (state.deletionFormStatus) {
+        state.deletionFormStatus = null;
+        renderDeletionFormStatus(statusSlot, false);
+      }
+    }
+
+    form.addEventListener('input', handleDraftChange);
+    form.addEventListener('change', handleDraftChange);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const botField = form.elements.namedItem('bot-field');
+      if (botField && toSafeText(botField.value).trim() !== '') return;
+
+      state.deletionFormDraft = readDeletionFormDraft(form);
+      const draftValues = state.deletionFormDraft;
+      const oyun = draftValues.oyun.trim();
+      const kullanici = draftValues.kullanici.trim();
+      const email = draftValues.email.trim();
+      const onay = draftValues.onay === true;
+
+      if (!oyun || !kullanici || !email || !onay) {
+        state.deletionFormStatus = 'validation';
+        renderDeletionFormStatus(statusSlot, false);
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = labels.deletionSubmitting;
+
+      let isSuccess = false;
+      const mock = window.__CNS_FORM_MOCK__;
+      if (mock === 'success' || mock === 'error') {
+        isSuccess = mock === 'success';
+      } else {
+        try {
+          const response = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+              'form-name': DELETION_FORM_NAME,
+              oyun,
+              kullanici,
+              email,
+              onay: 'Evet / Yes',
+              'bot-field': ''
+            }).toString()
+          });
+          isSuccess = response.ok;
+        } catch (_err) {
+          isSuccess = false;
+        }
+      }
+
+      if (isSuccess) {
+        form.reset();
+        state.deletionFormDraft = createEmptyDeletionFormDraft();
+        state.deletionFormStatus = 'success';
+      } else {
+        state.deletionFormStatus = 'error';
+      }
+
+      if (submitButton.isConnected) {
+        submitButton.disabled = false;
+        submitButton.textContent = labels.deletionSubmit;
+      }
+      renderDeletionFormStatus(statusSlot, isSuccess);
+    });
+
+    container.append(form);
+    section.append(container);
+    return section;
+  }
+
+  function renderDeletionPage(main) {
+    const labels = t();
+
+    const hero = createEl('section', 'test-hero');
+    hero.setAttribute('aria-labelledby', 'deletion-hero-title');
+    const heroInner = createEl('div', 'container test-hero__inner');
+    const heroTitle = createEl('h1', 'test-hero__title', labels.deletionHeroTitle);
+    heroTitle.id = 'deletion-hero-title';
+    heroInner.append(
+      createEl('p', 'test-hero__kicker', labels.deletionHeroKicker),
+      heroTitle,
+      createEl('p', 'feedback-subtitle', labels.deletionHeroSubtitle),
+      createEl('p', 'test-hero__desc', labels.deletionHeroDesc)
+    );
+    hero.append(heroInner);
+    main.append(hero);
+
+    const infoSection = createEl('section', 'section');
+    infoSection.setAttribute('aria-labelledby', 'deletion-info-title');
+    const infoContainer = createEl('div', 'container');
+    const infoBox = createEl('div', 'info-box page-card');
+    const infoTitle = createEl('h2', 'info-box__title', labels.deletionInfoTitle);
+    infoTitle.id = 'deletion-info-title';
+    infoBox.append(
+      infoTitle,
+      createEl('p', '', labels.deletionExplainP1),
+      createEl('p', '', labels.deletionExplainP2),
+      createEl('p', '', labels.deletionExplainP3)
+    );
+    const emailRow = createEl('p', 'deletion-email-row');
+    emailRow.append(createEl('span', '', labels.deletionDirectEmailText + ' '));
+    const email = toSafeEmail(CONTACT_EMAIL);
+    if (email) {
+      const emailLink = createEl('a', 'email-link', email);
+      emailLink.setAttribute('href', 'mailto:' + email);
+      emailRow.append(emailLink);
+    } else {
+      emailRow.append(document.createTextNode(CONTACT_EMAIL));
+    }
+    infoBox.append(emailRow);
+    infoContainer.append(infoBox);
+    infoSection.append(infoContainer);
+    main.append(infoSection);
+
+    main.append(createDeletionRequestSection());
+  }
+
   function renderStatusBox(main) {
     const labels = t();
     const section = createEl('section', 'section');
@@ -1055,6 +1389,8 @@
 
     if (pageType === 'test') {
       renderTestPage(mainEl);
+    } else if (pageType === 'deletion') {
+      renderDeletionPage(mainEl);
     } else if (pageType === 'page') {
       renderCustomPage(mainEl);
     } else {
@@ -1084,7 +1420,8 @@
       { href: prefix + '#oyunlar', text: labels.gamesMenu },
       { href: prefix + '#gizlilik', text: labels.privacyMenu },
       { href: prefix + '#iletisim', text: labels.contactMenu },
-      { href: 'test.html', text: labels.testMenu }
+      { href: 'test.html', text: labels.testMenu },
+      { href: 'veri-silme.html', text: labels.deletionMenu }
     ].forEach((item) => {
       const li = createEl('li');
       const link = createEl('a', '', item.text);
@@ -1114,6 +1451,13 @@
       document.title = labels.testPageTitle;
       const testMetaDesc = document.querySelector('meta[name="description"]');
       if (testMetaDesc) testMetaDesc.setAttribute('content', labels.testPageDesc);
+      return;
+    }
+
+    if (pageType === 'deletion') {
+      document.title = labels.deletionPageTitle;
+      const deletionMetaDesc = document.querySelector('meta[name="description"]');
+      if (deletionMetaDesc) deletionMetaDesc.setAttribute('content', labels.deletionPageDesc);
       return;
     }
 
@@ -1253,15 +1597,19 @@
     if (!headerEl || !mainEl || !footerEl) return;
 
     const bodyPage = document.body.getAttribute('data-page');
-    pageType = bodyPage === 'test' ? 'test' : bodyPage === 'page' ? 'page' : 'home';
+    pageType =
+      bodyPage === 'test' ? 'test'
+        : bodyPage === 'deletion' ? 'deletion'
+          : bodyPage === 'page' ? 'page'
+            : 'home';
     mainEl.setAttribute('tabindex', '-1');
 
     skipLinkEl = createEl('a', 'skip-link', t().skipLink);
     skipLinkEl.setAttribute('href', '#main');
     document.body.insertBefore(skipLinkEl, document.body.firstChild);
 
-    if (pageType === 'test') {
-      // The test page is independent of data.json.
+    if (pageType === 'test' || pageType === 'deletion') {
+      // The test and data deletion pages are independent of data.json.
       state.status = 'ready';
       state.data = { settings: {}, games: [], pages: [] };
       renderAll();

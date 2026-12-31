@@ -1018,6 +1018,44 @@ textarea.form-control {
   color: #ffc4d0;
 }
 
+/* Data deletion page: checkbox row and direct email row */
+.checkbox-field {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.checkbox-control {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--neon-cyan);
+  cursor: pointer;
+}
+
+.checkbox-label {
+  flex: 1 1 220px;
+  min-width: 0;
+  color: #d5deeb;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  cursor: pointer;
+  overflow-wrap: break-word;
+}
+
+.deletion-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.deletion-email-row .email-link {
+  font-size: 1rem;
+}
+
 /* Info boxes, custom pages, status and error states */
 .info-box {
   background: var(--bg-card);

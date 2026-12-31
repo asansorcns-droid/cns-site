@@ -7,11 +7,31 @@
   <title>CNS Yazılım</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090a0f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='30' font-weight='800' fill='%2300f3ff'%3EC%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/theme.css">
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js" defer></script>
 </head>
 <body data-page="home">
   <header id="site-header"></header>
   <main id="main"></main>
   <footer id="site-footer"></footer>
   <script src="assets/app.js" defer></script>
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", (user) => {
+        if (!user) {
+          document.addEventListener("click", (e) => {
+            const target = e.target;
+            if (!target || typeof target.closest !== "function") return;
+            const link = target.closest("a");
+            if (!link || !link.href) return;
+            const url = link.href;
+            if (url.indexOf("#invite_token") !== -1 || url.indexOf("#recovery_token") !== -1 || url.indexOf("#confirmation_token") !== -1) {
+              e.preventDefault();
+              window.location.href = "/admin/#" + url.split("#")[1];
+            }
+          });
+        }
+      });
+    }
+  </script>
 </body>
 </html>
