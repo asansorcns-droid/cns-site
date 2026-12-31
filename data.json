@@ -20,7 +20,7 @@
       "icon": "/images/yilan.png",
       "badgesEn": "Neon Arena, Online Multiplayer, Custom Skins",
       "descEn": "Grow your snake in the neon arena, collect glowing orbs, outsmart rivals, and top the leaderboard in online rooms!",
-      "playUrl": "https://google.com"
+      "playUrl": "https://play.google.com/store/apps/details?id=com.cns.yilanarena"
     },
     {
       "privacyUrl": "gizlilik-block.html",
@@ -33,7 +33,7 @@
       "icon": "/images/block.png",
       "badgesEn": "8x8 Puzzle, Multiplayer & 2v2, Offline Mode",
       "descEn": "Place blocks on an 8x8 board, clear lines, and beat your rivals in multiplayer battles with combo attacks!",
-      "playUrl": "https://google.com"
+      "playUrl": "https://play.google.com/store/apps/details?id=com.cnsyazilim.blockcns"
     },
     {
       "privacyUrl": "gizlilik-brick.html",
@@ -46,7 +46,7 @@
       "icon": "/images/brick.png",
       "badgesEn": "9999-in-1 Retro, 1v1 Live Duel, LCD Nostalgia",
       "descEn": "The legendary 90s 9999-in-1 handheld nostalgia with green LCD screen, 8-bit sound effects, and live 1v1 brick duels!",
-      "playUrl": "https://google.com"
+      "playUrl": "https://play.google.com/store/apps/details?id=com.cns.cns_retro_brick"
     }
   ],
   "pages": [

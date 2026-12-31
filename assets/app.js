@@ -16,6 +16,7 @@
       langButtonAria: 'Dili İngilizce olarak değiştir',
       heroKicker: 'CNS Yazılım • Mobil Oyun Stüdyosu',
       heroCtaGames: 'Oyunları Keşfet',
+      heroCtaTest: 'Google Test Grubuna Katıl',
       heroCtaContact: 'Bize Ulaşın',
       gamesHeading: 'Oyunlarımız',
       playButton: "Google Play'de İndir",
@@ -111,6 +112,7 @@
       langButtonAria: 'Switch language to Turkish',
       heroKicker: 'CNS Software • Indie Game Studio',
       heroCtaGames: 'Explore Games',
+      heroCtaTest: 'Join the Google Test Group',
       heroCtaContact: 'Contact Us',
       gamesHeading: 'Our Games',
       playButton: 'Get it on Google Play',
@@ -659,7 +661,16 @@
     gamesCta.setAttribute('href', '#oyunlar');
     const contactCta = createEl('a', 'btn-secondary', labels.heroCtaContact);
     contactCta.setAttribute('href', '#iletisim');
-    heroActions.append(gamesCta, contactCta);
+    heroActions.append(gamesCta);
+    const testGroupUrl = toSafeHttpUrl(TEST_GROUP_URL);
+    if (testGroupUrl) {
+      const testCta = createEl('a', 'btn-secondary', labels.heroCtaTest);
+      testCta.setAttribute('href', testGroupUrl);
+      testCta.setAttribute('target', '_blank');
+      testCta.setAttribute('rel', 'noopener noreferrer');
+      heroActions.append(testCta);
+    }
+    heroActions.append(contactCta);
     heroInner.append(heroActions);
     hero.append(heroInner);
     main.append(hero);
