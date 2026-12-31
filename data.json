@@ -10,6 +10,7 @@
   },
   "games": [
     {
+      "webUrl": "/oyna/yilan/",
       "privacyUrl": "gizlilik-yilan.html",
       "nameTr": "CNS Yılan Arena",
       "banner": "/images/yilan görsel.png",
@@ -23,6 +24,7 @@
       "playUrl": "https://play.google.com/store/apps/details?id=com.cns.yilanarena"
     },
     {
+      "webUrl": "/oyna/block/",
       "privacyUrl": "gizlilik-block.html",
       "nameTr": "CNS Block: Puzzle & Battle",
       "banner": "/images/block.png",
@@ -36,6 +38,7 @@
       "playUrl": "https://play.google.com/store/apps/details?id=com.cnsyazilim.blockcns"
     },
     {
+      "webUrl": "/oyna/brick/",
       "privacyUrl": "gizlilik-brick.html",
       "nameTr": "CNS Retro Brick",
       "banner": "/images/brick Görsel.jpg",

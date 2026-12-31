@@ -20,6 +20,7 @@
       heroCtaContact: 'Bize Ulaşın',
       gamesHeading: 'Oyunlarımız',
       playButton: "Google Play'de İndir",
+      webPlayButton: "Web'de Oyna",
       linkUnavailable: 'Bağlantı mevcut değil',
       emptyGames: 'Şu anda listelenecek oyun bulunmuyor.',
       privacyHeading: 'Gizlilik Politikası',
@@ -116,6 +117,7 @@
       heroCtaContact: 'Contact Us',
       gamesHeading: 'Our Games',
       playButton: 'Get it on Google Play',
+      webPlayButton: 'Play on Web',
       linkUnavailable: 'Link unavailable',
       emptyGames: 'No games are listed yet.',
       privacyHeading: 'Privacy Policy',
@@ -371,6 +373,16 @@
     }
   }
 
+  // Only allow root-relative site paths such as /oyna/block/.
+  function toSafeRootPath(rawPath) {
+    if (typeof rawPath !== 'string') return null;
+    const trimmed = rawPath.trim();
+    if (!trimmed || trimmed[0] !== '/') return null;
+    if (!/^\/[A-Za-z0-9._~\-/]*$/.test(trimmed)) return null;
+    if (trimmed.includes('//') || trimmed.includes('..')) return null;
+    return trimmed;
+  }
+
   // Strict email check (also avoids '%' header-injection payloads in mailto links).
   function toSafeEmail(rawEmail) {
     if (typeof rawEmail !== 'string') return null;
@@ -501,6 +513,23 @@
     return link;
   }
 
+  function createWebPlayAction(game, gameName) {
+    const webUrl = toSafeRootPath(game.webUrl);
+    if (!webUrl) return null;
+
+    const link = createEl('a', 'web-play-button');
+    link.setAttribute('href', webUrl);
+    link.setAttribute('aria-label', `${t().webPlayButton} — ${gameName}`);
+    link.setAttribute('lang', state.lang);
+
+    const icon = createEl('span', 'web-play-button__icon');
+    icon.setAttribute('aria-hidden', 'true');
+    const label = createEl('span', '', t().webPlayButton);
+
+    link.append(icon, label);
+    return link;
+  }
+
   function createReportLink() {
     const link = createEl('a', 'report-link', t().reportLink);
     link.setAttribute('href', 'test.html#geri-bildirim');
@@ -612,7 +641,11 @@
       body.append(createEl('p', 'game-card__desc', desc));
     }
 
-    body.append(createPlayAction(game, name));
+    const actions = createEl('div', 'game-card__actions');
+    const webAction = createWebPlayAction(game, name);
+    if (webAction) actions.append(webAction);
+    actions.append(createPlayAction(game, name));
+    body.append(actions);
 
     const privacyHref = toSafeImagePath(game.privacyUrl);
     if (privacyHref) {
