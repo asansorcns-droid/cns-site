@@ -96,7 +96,10 @@
       deletionValidationError: 'Lütfen zorunlu alanları doldurun ve onay kutusunu işaretleyin.',
       deletionSuccess: 'Silme talebiniz CNS Yazılım ekibine iletildi! Verileriniz en kısa sürede kalıcı olarak silinecek ve e-posta adresinize bilgi verilecektir.',
       deletionError: 'Talep gönderilirken bir sorun oluştu. Lütfen tekrar deneyin veya asansorcns@gmail.com adresine e-posta gönderin.',
-      deletionDirectEmailText: 'Doğrudan e-posta ile talep göndermek isterseniz:'
+      deletionDirectEmailText: 'Doğrudan e-posta ile talep göndermek isterseniz:',
+      privacyPolicyLink: 'Gizlilik Politikası',
+      privacyGameLinksHeading: 'Oyunlara Özel Gizlilik Politikaları',
+      privacyPageMissing: 'Gizlilik politikası içeriği yüklenemedi. Lütfen sayfayı yenileyin.'
     },
     en: {
       skipLink: 'Skip to main content',
@@ -188,11 +191,19 @@
       deletionValidationError: 'Please fill in the required fields and tick the confirmation checkbox.',
       deletionSuccess: 'Your deletion request has been delivered to the CNS Software team! Your data will be permanently deleted as soon as possible and we will inform you by email.',
       deletionError: 'Something went wrong while sending your request. Please try again or send an email to asansorcns@gmail.com.',
-      deletionDirectEmailText: 'If you prefer to send your request by email directly:'
+      deletionDirectEmailText: 'If you prefer to send your request by email directly:',
+      privacyPolicyLink: 'Privacy Policy',
+      privacyGameLinksHeading: 'Game-Specific Privacy Policies',
+      privacyPageMissing: 'Privacy policy content could not be loaded. Please refresh the page.'
     }
   };
 
   const TEST_GROUP_URL = 'https://groups.google.com/g/cns-yazlm-test';
+  const PRIVACY_PAGES = [
+    { href: 'gizlilik-block.html', name: { tr: 'CNS Block: Puzzle & Battle', en: 'CNS Block: Puzzle & Battle' } },
+    { href: 'gizlilik-brick.html', name: { tr: 'CNS Retro Brick', en: 'CNS Retro Brick' } },
+    { href: 'gizlilik-yilan.html', name: { tr: 'CNS Yılan Arena', en: 'CNS Snake Arena' } }
+  ];
   const TEST_FORM_NAME = 'oyun-geri-bildirim';
   const DELETION_FORM_NAME = 'veri-silme-talebi';
   const CONTACT_EMAIL = 'asansorcns@gmail.com';
@@ -601,6 +612,15 @@
 
     body.append(createPlayAction(game, name));
 
+    const privacyHref = toSafeImagePath(game.privacyUrl);
+    if (privacyHref) {
+      const privacyRow = createEl('p', 'privacy-row');
+      const privacyLink = createEl('a', 'privacy-link', t().privacyPolicyLink);
+      privacyLink.setAttribute('href', privacyHref);
+      privacyRow.append(privacyLink);
+      body.append(privacyRow);
+    }
+
     const reportRow = createEl('p', 'report-row');
     reportRow.append(createReportLink());
     body.append(reportRow);
@@ -672,6 +692,7 @@
     privacyContainer.append(createSectionHeading('privacy-title', labels.privacyHeading));
     const privacyBox = createEl('div', 'info-box');
     appendParagraphs(privacyBox, privacy, labels.privacyFallback);
+    appendPrivacyLinks(privacyBox);
     privacyContainer.append(privacyBox);
     privacySection.append(privacyContainer);
     main.append(privacySection);
@@ -1100,6 +1121,102 @@
     };
   }
 
+  function renderPrivacyPage(main) {
+    const labels = t();
+    const content = getPrivacyContent();
+
+    const hero = createEl('section', 'test-hero');
+    hero.setAttribute('aria-labelledby', 'privacy-page-title');
+    const heroInner = createEl('div', 'container test-hero__inner');
+    const heroTitle = createEl('h1', 'test-hero__title', content ? content.title : '');
+    heroTitle.id = 'privacy-page-title';
+
+    if (content) {
+      heroInner.append(createEl('p', 'test-hero__kicker', content.kicker));
+    }
+    heroInner.append(heroTitle);
+
+    if (content) {
+      const meta = createEl('div', 'privacy-meta');
+      meta.append(
+        createEl('span', 'privacy-meta__item', content.packageText),
+        createEl('span', 'privacy-meta__item privacy-meta__item--updated', content.updatedText)
+      );
+      heroInner.append(meta, createEl('p', 'test-hero__desc', content.intro));
+    }
+    hero.append(heroInner);
+    main.append(hero);
+
+    if (!content) {
+      const section = createEl('section', 'section');
+      const container = createEl('div', 'container');
+      const box = createEl('div', 'info-box page-card');
+      box.append(createEl('p', '', labels.privacyPageMissing));
+      container.append(box);
+      section.append(container);
+      main.append(section);
+      return;
+    }
+
+    // Data table
+    const tableSection = createEl('section', 'section privacy-section');
+    const tableContainer = createEl('div', 'container');
+    const tableCard = createEl('article', 'privacy-card');
+    tableCard.append(createEl('h2', 'privacy-card__title', content.tableHeading));
+    const tableWrap = createEl('div', 'privacy-table-wrap');
+    const table = createEl('table', 'privacy-table');
+    const thead = createEl('thead');
+    const headRow = createEl('tr');
+    content.tableHead.forEach((cellText) => {
+      const th = createEl('th', '', cellText);
+      th.setAttribute('scope', 'col');
+      headRow.append(th);
+    });
+    thead.append(headRow);
+    table.append(thead);
+    const tbody = createEl('tbody');
+    content.tableRows.forEach((row) => {
+      const tr = createEl('tr');
+      row.forEach((cellText, index) => {
+        const cell = createEl(index === 0 ? 'th' : 'td', '', cellText);
+        if (index === 0) cell.setAttribute('scope', 'row');
+        tr.append(cell);
+      });
+      tbody.append(tr);
+    });
+    table.append(tbody);
+    tableWrap.append(table);
+    tableCard.append(tableWrap);
+    tableContainer.append(tableCard);
+    tableSection.append(tableContainer);
+    main.append(tableSection);
+
+    // Policy sections
+    const sectionsWrap = createEl('section', 'section privacy-section');
+    const sectionsContainer = createEl('div', 'container privacy-stack');
+    content.sections.forEach((item) => {
+      const card = createEl('article', 'privacy-card');
+      card.append(createEl('h2', 'privacy-card__title', item.heading));
+      (item.paragraphs || []).forEach((paragraph) => {
+        const p = createEl('p', 'privacy-card__text');
+        appendLinkifiedText(p, paragraph);
+        card.append(p);
+      });
+      if (Array.isArray(item.bullets) && item.bullets.length > 0) {
+        const ul = createEl('ul', 'privacy-list');
+        item.bullets.forEach((bulletText) => {
+          const li = createEl('li');
+          appendLinkifiedText(li, bulletText);
+          ul.append(li);
+        });
+        card.append(ul);
+      }
+      sectionsContainer.append(card);
+    });
+    sectionsWrap.append(sectionsContainer);
+    main.append(sectionsWrap);
+  }
+
   function renderDeletionFormStatus(statusSlot, focusOnSuccess) {
     statusSlot.replaceChildren();
     const status = state.deletionFormStatus;
@@ -1350,6 +1467,60 @@
     main.append(createDeletionRequestSection());
   }
 
+  function getPrivacyContent() {
+    const store = window.CNS_PRIVACY_DATA;
+    if (!store || typeof store !== 'object') return null;
+    const page = store[pageType];
+    if (!page || typeof page !== 'object') return null;
+    const localized = page[state.lang] || page.tr || page.en;
+    if (!localized || typeof localized !== 'object') return null;
+    return localized;
+  }
+
+  function isPrivacyPage() {
+    return pageType.indexOf('privacy-') === 0;
+  }
+
+  // Append plain text to a node, turning email addresses into mailto links safely.
+  function appendLinkifiedText(container, text) {
+    const source = toSafeText(text);
+    const emailRegex = /[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+    let lastIndex = 0;
+    let match;
+    while ((match = emailRegex.exec(source)) !== null) {
+      const email = toSafeEmail(match[0]);
+      if (!email) continue;
+      if (match.index > lastIndex) {
+        container.append(document.createTextNode(source.slice(lastIndex, match.index)));
+      }
+      const link = createEl('a', 'privacy-email-link', email);
+      link.setAttribute('href', 'mailto:' + email);
+      container.append(link);
+      lastIndex = match.index + match[0].length;
+    }
+    if (lastIndex < source.length) {
+      container.append(document.createTextNode(source.slice(lastIndex)));
+    }
+  }
+
+  function appendPrivacyLinks(container) {
+    const labels = t();
+    const wrap = createEl('div', 'privacy-links');
+    wrap.append(createEl('p', 'privacy-links__title', labels.privacyGameLinksHeading));
+    const list = createEl('div', 'privacy-links__row');
+    PRIVACY_PAGES.forEach((item) => {
+      const href = toSafeImagePath(item.href);
+      if (!href) return;
+      const link = createEl('a', 'privacy-link-button', item.name[state.lang] || item.name.tr);
+      link.setAttribute('href', href);
+      const sub = createEl('span', 'privacy-link-button__sub', labels.privacyPolicyLink);
+      link.append(sub);
+      list.append(link);
+    });
+    wrap.append(list);
+    container.append(wrap);
+  }
+
   function renderStatusBox(main) {
     const labels = t();
     const section = createEl('section', 'section');
@@ -1391,6 +1562,8 @@
       renderTestPage(mainEl);
     } else if (pageType === 'deletion') {
       renderDeletionPage(mainEl);
+    } else if (isPrivacyPage()) {
+      renderPrivacyPage(mainEl);
     } else if (pageType === 'page') {
       renderCustomPage(mainEl);
     } else {
@@ -1458,6 +1631,16 @@
       document.title = labels.deletionPageTitle;
       const deletionMetaDesc = document.querySelector('meta[name="description"]');
       if (deletionMetaDesc) deletionMetaDesc.setAttribute('content', labels.deletionPageDesc);
+      return;
+    }
+
+    if (isPrivacyPage()) {
+      const content = getPrivacyContent();
+      if (content) {
+        document.title = content.pageTitle;
+        const privacyMetaDesc = document.querySelector('meta[name="description"]');
+        if (privacyMetaDesc) privacyMetaDesc.setAttribute('content', content.metaDesc);
+      }
       return;
     }
 
@@ -1597,19 +1780,21 @@
     if (!headerEl || !mainEl || !footerEl) return;
 
     const bodyPage = document.body.getAttribute('data-page');
+    const isKnownPrivacy = typeof bodyPage === 'string' && bodyPage.indexOf('privacy-') === 0;
     pageType =
       bodyPage === 'test' ? 'test'
         : bodyPage === 'deletion' ? 'deletion'
-          : bodyPage === 'page' ? 'page'
-            : 'home';
+          : isKnownPrivacy ? bodyPage
+            : bodyPage === 'page' ? 'page'
+              : 'home';
     mainEl.setAttribute('tabindex', '-1');
 
     skipLinkEl = createEl('a', 'skip-link', t().skipLink);
     skipLinkEl.setAttribute('href', '#main');
     document.body.insertBefore(skipLinkEl, document.body.firstChild);
 
-    if (pageType === 'test' || pageType === 'deletion') {
-      // The test and data deletion pages are independent of data.json.
+    if (pageType === 'test' || pageType === 'deletion' || isPrivacyPage()) {
+      // The test, data deletion, and privacy pages are independent of data.json.
       state.status = 'ready';
       state.data = { settings: {}, games: [], pages: [] };
       renderAll();
