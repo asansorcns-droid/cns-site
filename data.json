@@ -1,0 +1,58 @@
+{
+  "settings": {
+    "titleTr": "Eğlenceyi Kodluyoruz",
+    "titleEn": "Coding the Fun",
+    "subtitleTr": "CNS Yazılım olarak klasik arcade ruhunu modern çok oyunculu rekabetle birleştiren akıcı mobil oyunlar geliştiriyoruz.",
+    "subtitleEn": "At CNS Software, we develop smooth mobile games that combine classic arcade spirit with modern multiplayer competition.",
+    "privacyTr": "CNS Yazılım olarak kullanıcılarımızın gizliliğine önem veriyoruz. Google Play Store üzerinde yayınlanan oyunlarımız, oyun deneyimini iyileştirmek ve reklam gösterimi (Google AdMob) sağlamak amacıyla cihaz kimliği veya çökme raporları gibi anonim verileri üçüncü taraf hizmet sağlayıcılarla işleyebilir.",
+    "privacyEn": "At CNS Software, we value our users' privacy. Our games published on Google Play Store may process anonymous data such as device identifiers or crash logs with third-party service providers to improve gameplay and serve ads (Google AdMob).",
+    "email": "asansorcns@gmail.com"
+  },
+  "games": [
+    {
+      "nameTr": "CNS Block: Puzzle & Battle",
+      "nameEn": "CNS Block: Puzzle & Battle",
+      "icon": "/images/block.png",
+      "banner": "/images/block.png",
+      "isSquareBanner": true,
+      "badgesTr": "8x8 Puzzle, Çok Oyunculu & 2v2, Çevrimdışı Mod",
+      "badgesEn": "8x8 Puzzle, Multiplayer & 2v2, Offline Mode",
+      "descTr": "8x8 tahtada blokları yerleştir, satırları patlat ve kombo saldırılarıyla çok oyunculu yarışta rakiplerini geç!",
+      "descEn": "Place blocks on an 8x8 board, clear lines, and beat your rivals in multiplayer battles with combo attacks!",
+      "playUrl": "https://google.com"
+    },
+    {
+      "nameTr": "CNS Retro Brick",
+      "nameEn": "CNS Retro Brick",
+      "icon": "/images/brick.png",
+      "banner": "/images/brick Görsel.jpg",
+      "isSquareBanner": false,
+      "badgesTr": "9999-in-1 Retro, 1v1 Canlı Düello, LCD Nostalji",
+      "badgesEn": "9999-in-1 Retro, 1v1 Live Duel, LCD Nostalgia",
+      "descTr": "90'ların efsanevi 9999-in-1 el atarisi nostaljisi; yeşil LCD ekranı, 8-bit ses efektleri ve canlı 1v1 tuğla düellosuyla cebinde!",
+      "descEn": "The legendary 90s 9999-in-1 handheld nostalgia with green LCD screen, 8-bit sound effects, and live 1v1 brick duels!",
+      "playUrl": "https://google.com"
+    },
+    {
+      "nameTr": "CNS Yılan Arena",
+      "nameEn": "CNS Snake Arena",
+      "icon": "/images/yilan.png",
+      "banner": "/images/yilan görsel.png",
+      "isSquareBanner": false,
+      "badgesTr": "Neon Arena, Çevrimiçi Çok Oyunculu, Özel Kaplamalar",
+      "badgesEn": "Neon Arena, Online Multiplayer, Custom Skins",
+      "descTr": "Neon arenada yılanını büyüt, parlayan yemleri topla, rakiplerini alt et ve çevrimiçi odalarda liderlik tablosunun zirvesine yerleş!",
+      "descEn": "Grow your snake in the neon arena, collect glowing orbs, outsmart rivals, and top the leaderboard in online rooms!",
+      "playUrl": "https://google.com"
+    }
+  ],
+  "pages": [
+    {
+      "slug": "hakkimizda",
+      "titleTr": "Hakkımızda",
+      "titleEn": "About Us",
+      "contentTr": "CNS Yazılım, mobil oyuncular için yüksek tempolu, eğlenceli ve rekabetçi oyunlar geliştiren bağımsız bir oyun stüdyosudur.",
+      "contentEn": "CNS Software is an independent game studio developing fast-paced, fun, and competitive games for mobile players."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "site"
+    label: "Site İçeriği ve Oyunlar"
+    files:
+      - label: "Tüm Site Ayarları, Oyunlar ve Sayfalar"
+        name: "data"
+        file: "data.json"
+        fields:
+          - label: "Genel Site Ayarları"
+            name: "settings"
+            widget: "object"
+            fields:
+              - { label: "Ana Başlık (TR)", name: "titleTr", widget: "string" }
+              - { label: "Ana Başlık (EN)", name: "titleEn", widget: "string" }
+              - { label: "Alt Açıklama (TR)", name: "subtitleTr", widget: "text" }
+              - { label: "Alt Açıklama (EN)", name: "subtitleEn", widget: "text" }
+              - { label: "Gizlilik Politikası (TR)", name: "privacyTr", widget: "text" }
+              - { label: "Gizlilik Politikası (EN)", name: "privacyEn", widget: "text" }
+              - { label: "İletişim E-posta", name: "email", widget: "string" }
+          - label: "Oyunlarım (Ekle / Düzenle / Sil)"
+            name: "games"
+            widget: "list"
+            fields:
+              - { label: "Oyun Adı (TR)", name: "nameTr", widget: "string" }
+              - { label: "Oyun Adı (EN)", name: "nameEn", widget: "string" }
+              - { label: "Oyun İkonu", name: "icon", widget: "image" }
+              - { label: "Kart Üst Afiş Görseli", name: "banner", widget: "image" }
+              - { label: "Afiş Kare İkon mu?", name: "isSquareBanner", widget: "boolean", default: false }
+              - { label: "Etiketler TR (Virgülle ayır)", name: "badgesTr", widget: "string" }
+              - { label: "Etiketler EN (Virgülle ayır)", name: "badgesEn", widget: "string" }
+              - { label: "Açıklama (TR)", name: "descTr", widget: "text" }
+              - { label: "Açıklama (EN)", name: "descEn", widget: "text" }
+              - { label: "Google Play Linki", name: "playUrl", widget: "string" }
+          - label: "Özel Sayfalar (Yeni Sayfa Oluştur)"
+            name: "pages"
+            widget: "list"
+            fields:
+              - { label: "Sayfa Link Kodu (örn: duyurular)", name: "slug", widget: "string" }
+              - { label: "Sayfa Başlığı (TR)", name: "titleTr", widget: "string" }
+              - { label: "Sayfa Başlığı (EN)", name: "titleEn", widget: "string" }
+              - { label: "Sayfa İçeriği (TR)", name: "contentTr", widget: "markdown" }
+              - { label: "Sayfa İçeriği (EN)", name: "contentEn", widget: "markdown" }
